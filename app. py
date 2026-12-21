@@ -1,0 +1,49 @@
+
+import streamlit as st
+
+st.set_page_config(
+    page_title="LifeLink AI",
+    page_icon="🚑",
+    layout="wide"
+)
+
+st.title("🚑 LifeLink AI")
+st.subheader("Emergency Ambulance & Hospital Coordination")
+
+st.info(
+    "Helping coordinate emergency patients "
+    "with suitable and available hospitals."
+)
+
+st.divider()
+
+st.header("Emergency Registration")
+
+name = st.text_input("Patient Name")
+age = st.number_input("Patient Age", 0, 120, 20)
+
+emergency = st.selectbox(
+    "Emergency Type",
+    [
+        "Accident",
+        "Breathing Difficulty",
+        "Chest Pain",
+        "Unconsciousness",
+        "Other"
+    ]
+)
+
+location = st.text_input("Patient Location")
+
+if st.button("Register Emergency"):
+    if name and location:
+        st.success("Demo emergency registered successfully!")
+        st.write("Patient:", name)
+        st.write("Age:", age)
+        st.write("Emergency:", emergency)
+        st.write("Location:", location)
+    else:
+        st.warning("Please enter patient name and location.")
+
+st.divider()
+st.caption("LifeLink AI | Prototype using simulated data")
