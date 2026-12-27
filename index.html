@@ -1,0 +1,1201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeLink AI | Emergency Coordination</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --primary: #075985;
+    --secondary: #0e7490;
+    --light: #e0f2fe;
+    --background: #f1f5f9;
+    --dark: #172554;
+    --danger: #dc2626;
+    --success: #15803d;
+}
+
+body {
+    background: var(--background);
+    color: #1e293b;
+}
+
+header {
+    background: linear-gradient(120deg, #082f49, #075985, #0e7490);
+    color: white;
+    padding: 22px 7%;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #67e8f9;
+}
+
+header p {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.emergency-tag {
+    background: #dc2626;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+nav {
+    background: white;
+    padding: 13px 5%;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px #0001;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav button {
+    border: none;
+    background: #e0f2fe;
+    color: #075985;
+    padding: 11px 16px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+nav button:hover,
+nav button.active {
+    background: #075985;
+    color: white;
+}
+
+.container {
+    width: 92%;
+    max-width: 1150px;
+    margin: 25px auto;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #075985, #0891b2);
+    color: white;
+    padding: 30px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    line-height: 1.7;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #0000000a;
+}
+
+.stat-card h3 {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    margin-top: 12px;
+    color: #075985;
+    font-size: 29px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px #0000000a;
+}
+
+.card h2 {
+    color: #075985;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #0891b2;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #075985;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.btn:hover {
+    background: #0e7490;
+}
+
+.btn-danger {
+    background: #dc2626;
+}
+
+.btn-success {
+    background: #15803d;
+}
+
+.result {
+    background: #e0f2fe;
+    padding: 18px;
+    border-radius: 9px;
+    margin-top: 20px;
+    line-height: 1.8;
+    display: none;
+}
+
+.notice {
+    background: #fff7ed;
+    border-left: 5px solid #ea580c;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    line-height: 1.6;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th, td {
+    text-align: left;
+    padding: 13px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+th {
+    background: #e0f2fe;
+    color: #075985;
+}
+
+.badge {
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 12px;
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.hospital {
+    border: 1px solid #cbd5e1;
+    padding: 17px;
+    border-radius: 9px;
+    margin-bottom: 12px;
+}
+
+.hospital h3 {
+    color: #075985;
+    margin-bottom: 8px;
+}
+
+.hospital p {
+    line-height: 1.7;
+}
+
+footer {
+    background: #082f49;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    line-height: 1.8;
+}
+
+.empty {
+    color: #64748b;
+    padding: 15px 0;
+}
+
+@media(max-width:650px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .welcome h1 {
+        font-size: 22px;
+    }
+
+    nav {
+        gap: 7px;
+    }
+
+    nav button {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <div>
+            <div class="logo">LifeLink <span>AI</span></div>
+            <p>AI-Assisted Emergency Ambulance & Hospital Coordination</p>
+        </div>
+        <div class="emergency-tag">EMERGENCY SUPPORT</div>
+    </div>
+</header>
+
+<nav>
+    <button class="active" onclick="showPage('home',this)">Home</button>
+    <button onclick="showPage('register',this)">Registration</button>
+    <button onclick="showPage('assessment',this)">Assessment</button>
+    <button onclick="showPage('hospitals',this)">Hospitals</button>
+    <button onclick="showPage('ambulance',this)">Ambulance</button>
+    <button onclick="showPage('admin',this)">Dashboard</button>
+    <button onclick="showPage('about',this)">About</button>
+</nav>
+
+<div class="container">
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+<div class="welcome">
+    <h1>Welcome to LifeLink AI</h1>
+    <p>
+        Connecting patients, ambulances and hospitals
+        through an intelligent emergency coordination
+        platform. Our goal is to reduce coordination delays
+        and support faster access to suitable medical care.
+    </p>
+</div>
+
+<div class="notice">
+    <strong>Important Emergency Notice:</strong>
+    This is an educational prototype. It does not provide
+    medical diagnosis, dispatch real ambulances or verify
+    live hospital availability. For a real emergency,
+    contact your local emergency services immediately.
+</div>
+
+<div class="stats">
+
+    <div class="stat-card">
+        <h3>Registered Patients</h3>
+        <h2 id="totalPatients">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Emergency Records</h3>
+        <h2 id="totalEmergencies">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Ambulance Requests</h3>
+        <h2 id="totalAmbulances">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Hospitals in Demo</h3>
+        <h2>3</h2>
+    </div>
+
+</div>
+
+<div class="card">
+    <h2>How LifeLink AI Works</h2>
+    <p>1. Register emergency patient information.</p><br>
+    <p>2. Record symptoms and available vital information.</p><br>
+    <p>3. Review possible hospital matches using sample data.</p><br>
+    <p>4. Record ambulance coordination requests.</p><br>
+    <p>5. Monitor records through the administration dashboard.</p>
+</div>
+
+</section>
+
+<!-- REGISTRATION -->
+
+<section id="register" class="page">
+
+<div class="card">
+    <h2>Emergency Patient Registration</h2>
+
+    <div class="notice">
+        Use fictional information for testing this prototype.
+        Do not enter real patient medical or personal details.
+    </div>
+
+    <form id="patientForm">
+
+    <div class="form-grid">
+
+        <div class="field">
+            <label>Patient Name</label>
+            <input id="patientName" required placeholder="Enter patient name">
+        </div>
+
+        <div class="field">
+            <label>Age</label>
+            <input id="age" type="number" min="0" max="120" required>
+        </div>
+
+        <div class="field">
+            <label>Gender</label>
+            <select id="gender" required>
+                <option value="">Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+                <option>Prefer not to say</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Contact Number</label>
+            <input id="phone" type="tel" placeholder="Demo number">
+        </div>
+
+        <div class="field">
+            <label>Emergency Category</label>
+            <select id="category" required>
+                <option value="">Select category</option>
+                <option>Accident</option>
+                <option>Cardiac Concern</option>
+                <option>Breathing Difficulty</option>
+                <option>Injury</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Reported Priority</label>
+            <select id="priority" required>
+                <option value="">Select priority</option>
+                <option>Critical - Immediate attention requested</option>
+                <option>High</option>
+                <option>Moderate</option>
+                <option>Unspecified</option>
+            </select>
+        </div>
+
+        <div class="field full">
+            <label>Location / Area</label>
+            <input id="location" required placeholder="Enter demo location">
+        </div>
+
+        <div class="field full">
+            <label>Additional Information</label>
+            <textarea id="details" placeholder="Enter relevant information"></textarea>
+        </div>
+
+    </div>
+
+    <button type="submit" class="btn">Register Emergency</button>
+
+    </form>
+
+    <div id="registrationResult" class="result"></div>
+</div>
+
+</section>
+
+<!-- ASSESSMENT -->
+
+<section id="assessment" class="page">
+
+<div class="card">
+
+    <h2>Patient Information Assessment</h2>
+
+    <div class="notice">
+        This section collects reported information only.
+        It does not diagnose conditions or determine medical
+        treatment. A qualified medical professional must
+        assess the patient.
+    </div>
+
+    <div class="form-grid">
+
+        <div class="field">
+            <label>Emergency ID</label>
+            <input id="assessmentId" placeholder="LL-XXXXXXXX">
+        </div>
+
+        <div class="field">
+            <label>Reported Symptoms</label>
+            <select id="symptoms">
+                <option>Not specified</option>
+                <option>Chest discomfort</option>
+                <option>Breathing difficulty</option>
+                <option>Bleeding or injury</option>
+                <option>Loss of consciousness</option>
+                <option>Fever</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Temperature (°C) - Optional</label>
+            <input id="temperature" type="number" step="0.1">
+        </div>
+
+        <div class="field">
+            <label>Heart Rate (BPM) - Optional</label>
+            <input id="heartRate" type="number">
+        </div>
+
+        <div class="field">
+            <label>Reported Blood Pressure - Optional</label>
+            <input id="bp" placeholder="Example: 120/80">
+        </div>
+
+        <div class="field">
+            <label>Reported Breathing Status</label>
+            <select id="breathing">
+                <option>Not specified</option>
+                <option>Normal</option>
+                <option>Difficulty reported</option>
+            </select>
+        </div>
+
+    </div>
+
+    <button class="btn" onclick="assessPatient()">
+        Review Patient Information
+    </button>
+
+    <div id="assessmentResult" class="result"></div>
+
+</div>
+
+</section>
+
+<!-- HOSPITALS -->
+
+<section id="hospitals" class="page">
+
+<div class="card">
+
+    <h2>Smart Hospital Matching</h2>
+
+    <div class="notice">
+        Demonstration hospital directory only.
+        These are fictional sample facilities. No live
+        availability, acceptance or distance verification
+        is provided.
+    </div>
+
+    <div class="field">
+        <label>Select Required Facility</label>
+        <select id="facility">
+            <option>General Emergency Care</option>
+            <option>Trauma Care</option>
+            <option>Cardiac Care</option>
+            <option>Critical Care</option>
+        </select>
+    </div>
+
+    <button class="btn" onclick="findHospitals()">
+        Find Matching Hospitals
+    </button>
+
+    <div id="hospitalResults" style="margin-top:20px"></div>
+
+</div>
+
+</section>
+
+<!-- AMBULANCE -->
+
+<section id="ambulance" class="page">
+
+<div class="card">
+
+    <h2>Ambulance Coordination</h2>
+
+    <div class="notice">
+        This is a request-recording demonstration only.
+        Submitting this form does not contact or dispatch
+        an actual ambulance.
+    </div>
+
+    <div class="form-grid">
+
+        <div class="field">
+            <label>Emergency ID</label>
+            <input id="ambulanceId" placeholder="LL-XXXXXXXX">
+        </div>
+
+        <div class="field">
+            <label>Pickup Location</label>
+            <input id="pickup" placeholder="Enter location">
+        </div>
+
+        <div class="field">
+            <label>Destination Hospital</label>
+            <select id="destination">
+                <option>LifeCare Hospital</option>
+                <option>City Emergency Hospital</option>
+                <option>Unity Medical Centre</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Ambulance Type Requested</label>
+            <select id="ambulanceType">
+                <option>Basic Ambulance</option>
+                <option>Advanced Life Support</option>
+                <option>Not specified</option>
+            </select>
+        </div>
+
+    </div>
+
+    <button class="btn" onclick="requestAmbulance()">
+        Save Coordination Request
+    </button>
+
+    <div id="ambulanceResult" class="result"></div>
+
+</div>
+
+</section>
+
+<!-- ADMIN DASHBOARD -->
+
+<section id="admin" class="page">
+
+<div class="card">
+
+    <h2>Hospital Administration Dashboard</h2>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Total Patients</h3>
+            <h2 id="adminPatients">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Emergency Records</h3>
+            <h2 id="adminEmergencies">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Ambulance Requests</h3>
+            <h2 id="adminAmbulances">0</h2>
+        </div>
+
+    </div>
+
+    <h2>Patient Records</h2>
+
+    <div class="field">
+        <label>Search by Emergency ID</label>
+        <input id="searchId" placeholder="Enter Emergency ID"
+        oninput="displayPatients()">
+    </div>
+
+    <br>
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Emergency ID</th>
+                    <th>Patient</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Location</th>
+                </tr>
+            </thead>
+
+            <tbody id="patientTable"></tbody>
+
+        </table>
+
+    </div>
+
+    <br>
+
+    <h2>Ambulance Requests</h2>
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Emergency ID</th>
+                    <th>Pickup</th>
+                    <th>Destination</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="ambulanceTable"></tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about" class="page">
+
+<div class="card">
+
+    <h2>About LifeLink AI</h2>
+
+    <p>
+        LifeLink AI is an educational project designed to
+        explore how Artificial Intelligence and digital
+        coordination can support emergency healthcare
+        communication.
+    </p>
+
+    <br>
+
+    <h3>Project Objectives</h3>
+
+    <br>
+
+    <p>• Improve emergency information management.</p>
+    <p>• Support hospital suitability matching.</p>
+    <p>• Organize ambulance coordination requests.</p>
+    <p>• Maintain patient emergency records.</p>
+    <p>• Improve communication between stakeholders.</p>
+
+    <br>
+
+    <h3>Technologies Used</h3>
+
+    <br>
+
+    <p>HTML - Webpage Structure</p>
+    <p>CSS - User Interface Design</p>
+    <p>JavaScript - Application Logic</p>
+    <p>LocalStorage - Prototype Data Storage</p>
+
+    <br>
+
+    <h3>Developed By</h3>
+    <p><strong>NextGen Mindz | SIH 2026</strong></p>
+
+</div>
+
+</section>
+
+</div>
+
+<footer>
+    <h3>LifeLink AI</h3>
+    <p>Connecting Care. Coordinating Emergencies.</p>
+    <p>NextGen Mindz | SIH 2026</p>
+    <p>Educational Prototype - Not a Real Emergency Service</p>
+</footer>
+
+<script>
+
+// NAVIGATION
+
+function showPage(pageId, button) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    updateDashboard();
+}
+
+// STORAGE
+
+function getPatients() {
+    return JSON.parse(localStorage.getItem("lifeLinkPatients") || "[]");
+}
+
+function getAmbulances() {
+    return JSON.parse(localStorage.getItem("lifeLinkAmbulances") || "[]");
+}
+
+function savePatients(data) {
+    localStorage.setItem("lifeLinkPatients", JSON.stringify(data));
+}
+
+function saveAmbulances(data) {
+    localStorage.setItem("lifeLinkAmbulances", JSON.stringify(data));
+}
+
+// GENERATE EMERGENCY ID
+
+function generateID() {
+
+    const random = Math.random().toString(36)
+        .substring(2, 10).toUpperCase();
+
+    return "LL-" + random;
+}
+
+// PATIENT REGISTRATION
+
+document.getElementById("patientForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const patient = {
+
+        id: generateID(),
+
+        name: document.getElementById("patientName").value,
+
+        age: document.getElementById("age").value,
+
+        gender: document.getElementById("gender").value,
+
+        phone: document.getElementById("phone").value,
+
+        category: document.getElementById("category").value,
+
+        priority: document.getElementById("priority").value,
+
+        location: document.getElementById("location").value,
+
+        details: document.getElementById("details").value,
+
+        date: new Date().toLocaleString()
+
+    };
+
+    const patients = getPatients();
+
+    patients.push(patient);
+
+    savePatients(patients);
+
+    const result = document.getElementById("registrationResult");
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <h3>Registration Successful!</h3>
+        <p><strong>Emergency ID:</strong> ${patient.id}</p>
+        <p><strong>Patient:</strong> ${escapeHTML(patient.name)}</p>
+        <p>Please save this Emergency ID for demonstration purposes.</p>
+    `;
+
+    document.getElementById("patientForm").reset();
+
+    updateDashboard();
+
+});
+
+// SAFE HTML DISPLAY
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+// PATIENT INFORMATION REVIEW
+
+function assessPatient() {
+
+    const id = document.getElementById("assessmentId").value.trim();
+
+    const patients = getPatients();
+
+    const patient = patients.find(p => p.id === id);
+
+    const result = document.getElementById("assessmentResult");
+
+    result.style.display = "block";
+
+    if (!patient) {
+        result.textContent = "Emergency ID not found. Register the patient first.";
+        return;
+    }
+
+    const symptoms = document.getElementById("symptoms").value;
+
+    const temperature = document.getElementById("temperature").value;
+
+    const heartRate = document.getElementById("heartRate").value;
+
+    const bp = document.getElementById("bp").value;
+
+    const breathing = document.getElementById("breathing").value;
+
+    result.innerHTML = `
+        <h3>Patient Information Summary</h3>
+        <p><strong>Patient:</strong> ${escapeHTML(patient.name)}</p>
+        <p><strong>Emergency ID:</strong> ${patient.id}</p>
+        <p><strong>Reported Symptoms:</strong> ${escapeHTML(symptoms)}</p>
+        <p><strong>Temperature:</strong> ${escapeHTML(temperature || "Not provided")}</p>
+        <p><strong>Heart Rate:</strong> ${escapeHTML(heartRate || "Not provided")}</p>
+        <p><strong>Blood Pressure:</strong> ${escapeHTML(bp || "Not provided")}</p>
+        <p><strong>Breathing:</strong> ${escapeHTML(breathing)}</p>
+        <hr>
+        <p><strong>Next step:</strong> Share this information
+        with a qualified medical professional for assessment.</p>
+        <p>This system does not calculate a medical diagnosis
+        or determine clinical severity.</p>
+    `;
+}
+
+// SAMPLE HOSPITAL DATABASE
+
+const hospitals = [
+
+    {
+        name: "LifeCare Hospital",
+        location: "Central Area",
+        facilities: ["General Emergency Care", "Critical Care"],
+        availability: "Demo information only"
+    },
+
+    {
+        name: "City Emergency Hospital",
+        location: "North Area",
+        facilities: ["Trauma Care", "General Emergency Care"],
+        availability: "Demo information only"
+    },
+
+    {
+        name: "Unity Medical Centre",
+        location: "South Area",
+        facilities: ["Cardiac Care", "Critical Care"],
+        availability: "Demo information only"
+    }
+
+];
+
+// HOSPITAL MATCHING
+
+function findHospitals() {
+
+    const selected = document.getElementById("facility").value;
+
+    const matches = hospitals.filter(hospital =>
+        hospital.facilities.includes(selected)
+    );
+
+    const result = document.getElementById("hospitalResults");
+
+    result.innerHTML = "<h3>Matching Sample Facilities</h3>";
+
+    if (matches.length === 0) {
+        result.innerHTML += "<p>No sample match found.</p>";
+        return;
+    }
+
+    matches.forEach(hospital => {
+
+        result.innerHTML += `
+            <div class="hospital">
+                <h3>${escapeHTML(hospital.name)}</h3>
+                <p><strong>Area:</strong> ${escapeHTML(hospital.location)}</p>
+                <p><strong>Facilities:</strong>
+                ${hospital.facilities.map(escapeHTML).join(", ")}</p>
+                <p><strong>Availability:</strong>
+                ${escapeHTML(hospital.availability)}</p>
+            </div>
+        `;
+
+    });
+
+}
+
+// AMBULANCE REQUEST
+
+function requestAmbulance() {
+
+    const id = document.getElementById("ambulanceId").value.trim();
+
+    const pickup = document.getElementById("pickup").value.trim();
+
+    const destination = document.getElementById("destination").value;
+
+    const type = document.getElementById("ambulanceType").value;
+
+    const patients = getPatients();
+
+    const patient = patients.find(p => p.id === id);
+
+    const result = document.getElementById("ambulanceResult");
+
+    result.style.display = "block";
+
+    if (!patient) {
+        result.textContent = "Please enter a valid registered Emergency ID.";
+        return;
+    }
+
+    if (!pickup) {
+        result.textContent = "Please enter the pickup location.";
+        return;
+    }
+
+    const request = {
+
+        id: id,
+
+        pickup: pickup,
+
+        destination: destination,
+
+        type: type,
+
+        status: "Recorded - Not Dispatched"
+
+    };
+
+    const requests = getAmbulances();
+
+    requests.push(request);
+
+    saveAmbulances(requests);
+
+    result.innerHTML = `
+        <h3>Coordination Request Recorded</h3>
+        <p><strong>Emergency ID:</strong> ${id}</p>
+        <p><strong>Pickup:</strong> ${escapeHTML(pickup)}</p>
+        <p><strong>Destination:</strong> ${escapeHTML(destination)}</p>
+        <p><strong>Ambulance:</strong> ${escapeHTML(type)}</p>
+        <p><strong>Status:</strong> ${request.status}</p>
+    `;
+
+    updateDashboard();
+
+}
+
+// PATIENT TABLE
+
+function displayPatients() {
+
+    const patients = getPatients();
+
+    const search = document.getElementById("searchId").value
+        .trim().toLowerCase();
+
+    const filtered = patients.filter(patient =>
+        patient.id.toLowerCase().includes(search)
+    );
+
+    const table = document.getElementById("patientTable");
+
+    table.innerHTML = "";
+
+    if (filtered.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="5" class="empty">No patient records found.</td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    filtered.forEach(patient => {
+
+        table.innerHTML += `
+            <tr>
+                <td>${escapeHTML(patient.id)}</td>
+                <td>${escapeHTML(patient.name)}</td>
+                <td>${escapeHTML(patient.category)}</td>
+                <td><span class="badge">${escapeHTML(patient.priority)}</span></td>
+                <td>${escapeHTML(patient.location)}</td>
+            </tr>
+        `;
+
+    });
+
+}
+
+// AMBULANCE TABLE
+
+function displayAmbulances() {
+
+    const requests = getAmbulances();
+
+    const table = document.getElementById("ambulanceTable");
+
+    table.innerHTML = "";
+
+    if (requests.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="4" class="empty">No requests recorded.</td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    requests.forEach(request => {
+
+        table.innerHTML += `
+            <tr>
+                <td>${escapeHTML(request.id)}</td>
+                <td>${escapeHTML(request.pickup)}</td>
+                <td>${escapeHTML(request.destination)}</td>
+                <td>${escapeHTML(request.status)}</td>
+            </tr>
+        `;
+
+    });
+
+}
+
+// DASHBOARD
+
+function updateDashboard() {
+
+    const patients = getPatients();
+
+    const requests = getAmbulances();
+
+    document.getElementById("totalPatients").textContent = patients.length;
+
+    document.getElementById("totalEmergencies").textContent = patients.length;
+
+    document.getElementById("totalAmbulances").textContent = requests.length;
+
+    document.getElementById("adminPatients").textContent = patients.length;
+
+    document.getElementById("adminEmergencies").textContent = patients.length;
+
+    document.getElementById("adminAmbulances").textContent = requests.length;
+
+    displayPatients();
+
+    displayAmbulances();
+
+}
+
+// INITIALIZE
+
+updateDashboard();
+
+</script>
+
+</body>
+</html>
